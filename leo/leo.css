@@ -173,6 +173,9 @@ input[type=date] { -webkit-appearance: none; }
 .auth__card > p { margin-bottom: 16px; font-size: 15px; }
 .auth__form { display: flex; flex-direction: column; gap: 12px; text-align: left; margin-top: 4px; }
 .auth__form .field input { background: var(--card); min-height: 50px; border-radius: 12px; }
+.auth__link { align-self: center; padding: 6px 10px; border: 0; background: none; color: var(--tint); font: inherit; font-size: 14px; cursor: pointer; }
+.auth__link:hover { text-decoration: underline; }
+.auth__hint { font-size: 13px; margin-top: -4px; }
 .auth__error { min-height: 1.2em; color: var(--red-text); font-size: 13px; text-align: center; }
 .auth__qr { width: 200px; height: 200px; margin: 4px auto 12px; border-radius: 16px; padding: 10px; background: #fff; }
 .auth__secret { font-size: 13px; margin-bottom: 4px; }
