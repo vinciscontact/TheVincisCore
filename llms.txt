@@ -9,6 +9,7 @@
 - [Hotel Pandia's](https://pandias.vercel.app/): bilingual Tamil–English site for a North Madras biryani house with four kitchens across Chennai, with table QR ordering powered by TableServe. Designed and built by TheVincis.
 - [CreativzEdge](https://creativedge.vercel.app/): case-study-led studio site for the graphic design and branding studio with studios in Chennai and Mumbai. Designed and built by TheVincis.
 - [About TheVincis](https://vincisglobal.com/about/): the founder, what the studio believes, and how a project runs from first call to launch.
+- [Careers: remote internships](https://vincisglobal.com/careers/): unpaid, remote internships of 1 to 3 months for students and freshers in data science, data analytics, sales and marketing, SEO and web development, with a certificate on completion.
 
 ## Core pages
 

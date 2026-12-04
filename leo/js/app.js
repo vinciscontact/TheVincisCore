@@ -4,6 +4,7 @@ import { $, $$, esc, toast } from "./ui.js";
 import * as views from "./views.js";
 import { docEditor } from "./doc.js";
 import { hive } from "./hive.js";
+import { interns } from "./interns.js";
 import { icon, openBloom, openSearch, sectionOf } from "./nav.js";
 
 const app = $("#app");
@@ -222,7 +223,7 @@ function armIdle() {
 // every page) opens the bloom; other pages also get a slim "‹ Hive" bar.
 const TITLES = {
   "#/clients": "Clients", "#/projects": "Projects", "#/quotes": "Quotations",
-  "#/invoices": "Invoices", "#/services": "Services", "#/settings": "Settings",
+  "#/invoices": "Invoices", "#/services": "Services", "#/settings": "Settings", "#/interns": "Interns",
 };
 
 let started = false;
@@ -282,6 +283,7 @@ const ROUTES = [
   [/^#\/doc\/([\w-]+)$/, () => docEditor],
   [/^#\/services$/, () => views.services],
   [/^#\/settings$/, () => views.settings],
+  [/^#\/interns$/, () => interns],
 ];
 
 async function route() {

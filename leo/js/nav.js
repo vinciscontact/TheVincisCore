@@ -20,13 +20,15 @@ const ICON_PATHS = {
   search: '<circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5.5 5.5"/>',
   newQuote: '<path d="M6.5 3h7.5l4.5 4.5V20a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M12 10.5v6M9 13.5h6"/>',
   newInvoice: '<path d="M5.5 3h13v18l-2.6-1.8-2.6 1.8-2.3-1.8-2.3 1.8-2.6-1.8L5.5 21z"/><path d="M12 8v7M8.5 11.5h7"/>',
+  interns: '<path d="M12 3.2 19 7.2v5.6c0 4-3 6.9-7 8-4-1.1-7-4-7-8V7.2z"/><path d="M8.8 11.8 11 14l4.2-4.4"/>',
   newClient: '<circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c0-3.6 2.9-6 6.5-6 1.3 0 2.5.3 3.5.9M18 14v6M15 17h6"/>',
 };
 export const icon = (name) =>
   `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON_PATHS[name]}</svg>`;
 
 // Ring 1 = the six main sections, clockwise from top-left.
-// Ring 2 = six corners: quick create on top and right, utilities below and left.
+// Ring 2 = six corners: quick create on top and right, utilities below and left;
+// Interns sits on the ring-2 edge between Sign out and Hive.
 const ITEMS = [
   { q: 0, r: -1, kind: "section", label: "Hive", icon: "hive", href: "#/" },
   { q: 1, r: -1, kind: "section", label: "Clients", icon: "clients", href: "#/clients" },
@@ -40,6 +42,7 @@ const ITEMS = [
   { q: 0, r: 2, kind: "util", label: "Find", icon: "search", act: "search" },
   { q: -2, r: 2, kind: "util", label: "Settings", icon: "settings", href: "#/settings" },
   { q: -2, r: 0, kind: "util", label: "Sign out", icon: "signout", act: "signout" },
+  { q: -1, r: -1, kind: "section", label: "Interns", icon: "interns", href: "#/interns" },
 ];
 
 // Which bloom section the current hash belongs to.
