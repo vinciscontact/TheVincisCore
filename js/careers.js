@@ -165,7 +165,10 @@
     (el.type === "radio" ? form.querySelector("input[name=role]") : el).focus();
     return false;
   };
-  form.addEventListener("input", (e) => { e.target.classList && e.target.classList.remove("is-bad"); });
+  form.addEventListener("input", (e) => {
+    e.target.classList && e.target.classList.remove("is-bad");
+    if (e.target.name === "role") $$("input[name=role]", form).forEach((r) => r.classList.remove("is-bad"));
+  });
 
   function validate() {
     $$(".is-bad", form).forEach((x) => x.classList.remove("is-bad"));
@@ -215,7 +218,11 @@
       const { error } = await sb.from("applications").insert(row);
       if (error) throw error;
       track("generate_lead", { form_id: "internship_application", track: row.role });
+      const picked = form.querySelector("input[name=role]:checked");
       $("#doneName").textContent = row.name.split(" ")[0];
+      $("#doneTrack").textContent = picked.closest("label").querySelector("b").textContent;
+      $("#doneEmail").textContent = row.email;
+      $("#doneFile").textContent = fileIn.files[0].name;
       form.hidden = true;
       const done = $("#applyDone");
       done.hidden = false;
