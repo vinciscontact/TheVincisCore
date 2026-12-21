@@ -1,14 +1,33 @@
+# Vincisglobal: web design and development studio, Chennai, India
+# Every public page may be crawled by search engines and AI assistants.
+
 User-agent: *
 Allow: /
 
-# AI crawlers explicitly welcome (GEO)
+# Search engines
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+# AI crawlers (GEO): explicitly welcome
 User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
 Allow: /
 
 User-agent: PerplexityBot
 Allow: /
 
 User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
 Allow: /
 
 User-agent: Google-Extended

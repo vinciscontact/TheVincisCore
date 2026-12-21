@@ -1,4 +1,4 @@
-# TheVincis — site-wide rules (Hostinger, Apache/LiteSpeed)
+# Vincisglobal — site-wide rules (Hostinger, Apache/LiteSpeed)
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
@@ -13,6 +13,10 @@
   # the server's own internal index.html lookup.
   RewriteCond %{THE_REQUEST} \s/+((?:[^\s?]*/)?)index\.html[\s?] [NC]
   RewriteRule ^ /%1 [R=301,L]
+
+  # Short, brandable addresses that point at the one canonical page
+  RewriteRule ^tableserve/?$ /qr-ordering-system/ [R=301,L]
+  RewriteRule ^web-design-chennai/?$ /web-development-chennai/ [R=301,L]
 
   # Never serve dot-folders/files (.git, .claude, .gitignore…) except .well-known
   RewriteRule (^|/)\.(?!well-known(/|$)) - [F,L]

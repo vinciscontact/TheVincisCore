@@ -14,7 +14,7 @@
 
   <!-- ============ SEO ============ -->
   <title>Vincisglobal — Web Design &amp; Development Company in Chennai</title>
-  <meta name="description" content="Vincisglobal is a Chennai web design and development company building websites, SaaS products, mobile apps and dashboards for Indian businesses. Free consultation.">
+  <meta name="description" content="Vincisglobal is a web design and development studio in Chennai building websites, e-commerce stores, SaaS products and mobile apps. Free consultation.">
   <meta name="keywords" content="website design company India, website development company India, web designers India, custom website design, SaaS development, QR ordering system, mobile app development, Power BI dashboards, SEO AEO GEO">
   <meta name="author" content="Vincisglobal">
   <meta name="robots" content="index, follow, max-image-preview:large">
@@ -49,65 +49,371 @@
   <link rel="stylesheet" href="css/styles.css?v=20261221">
   <link rel="stylesheet" href="css/vinci-chat.css?v=20261019c">
 
-  <!-- ============ Structured Data : Organization + Services (SEO / GEO) ============ -->
+  <!-- ============ Structured Data : Organization, WebSite, founder and services (one graph) ============
+       The Google Business Profile is the Maps CID link in sameAs / hasMap.
+       TODO: if Google gives the profile a share link (g.page / maps.app.goo.gl), add it to sameAs too. -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "@id": "https://vincisglobal.com/#organization",
-    "name": "Vincisglobal",
-    "alternateName": ["TheVincis", "The Vincis", "Vincis Global"],
-    "url": "https://vincisglobal.com/",
-    "logo": "https://vincisglobal.com/images/brand/logo-512.png",
-    "image": "https://vincisglobal.com/images/og-vincisglobal.jpg",
-    "slogan": "Winning the hearts of the citizens",
-    "description": "Vincisglobal is a digital product studio building SaaS products, full-stack platforms, custom mobile applications, purpose-driven portfolio websites and data analytics services for tier-2 and tier-3 businesses. It also provides SEO, AEO and GEO search-visibility services.",
-    "email": "vincis.contact@gmail.com",
-    "founder": { "@id": "https://vincisglobal.com/#founder" },
-    "address": { "@type": "PostalAddress", "addressLocality": "Chennai", "addressRegion": "Tamil Nadu", "addressCountry": "IN" },
-    "hasMap": "https://maps.google.com/?cid=13409807469590817964",
-    "sameAs": [
-      "https://maps.google.com/?cid=13409807469590817964",
-      "https://www.instagram.com/vincisglobal_company/"
-    ],
-    "areaServed": [
-      { "@type": "City", "name": "Chennai" },
-      { "@type": "State", "name": "Tamil Nadu" },
-      { "@type": "Country", "name": "India" }
-    ],
-    "knowsAbout": ["SaaS development", "QR ordering systems", "QR code menus", "Digital restaurant menus", "Full-stack development", "Mobile application development", "Data analytics", "Business intelligence", "Power BI dashboards", "SEO", "Answer Engine Optimization (AEO)", "Generative Engine Optimization (GEO)", "AI search visibility", "Cybersecurity", "DevSecOps"],
-    "hasOfferCatalog": {
-      "@type": "OfferCatalog",
-      "name": "Vincisglobal Services",
-      "itemListElement": [
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "SaaS Product Development", "description": "End-to-end SaaS products built for real business operations, including TableServe, the flagship QR ordering system." } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Full-Stack Development", "description": "Complete web platforms — frontend, backend, database and deployment — engineered for scale and security." } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Custom Mobile Applications", "description": "Tailored Android and iOS applications designed around each business's actual workflow." } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Purpose-Driven Portfolio Websites", "description": "Websites that work for a purpose — solving the real problems tier-2 and tier-3 businesses face, not just showpieces." } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Data Analytics & Business Intelligence", "description": "Dashboards and decision systems built with Python, SQL, Power BI and Tableau." } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "SEO, AEO & GEO", "description": "Search Engine Optimization, Answer Engine Optimization and Generative Engine Optimization so businesses are found on Google and cited by AI assistants." } }
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "@id": "https://vincisglobal.com/#organization",
+      "name": "Vincisglobal",
+      "alternateName": [
+        "TheVincis",
+        "The Vincis"
+      ],
+      "description": "Vincisglobal is a web design and development studio in Chennai, India. It builds websites, e-commerce stores, SaaS products, mobile apps and portfolio sites, and provides SEO, AEO and GEO services.",
+      "disambiguatingDescription": "Web design and development studio in Chennai, Tamil Nadu. Not related to Vinci Global, the infrastructure company in Hyderabad.",
+      "url": "https://vincisglobal.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://vincisglobal.com/images/brand/bee-400.webp",
+        "width": 400,
+        "height": 368
+      },
+      "image": "https://vincisglobal.com/images/og-vincisglobal.jpg",
+      "slogan": "Winning the hearts of the citizens",
+      "telephone": "+91 91591 76884",
+      "email": "vincis.contact@gmail.com",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer service",
+        "telephone": "+91 91591 76884",
+        "email": "vincis.contact@gmail.com",
+        "areaServed": "IN"
+      },
+      "foundingDate": "2026",
+      "founder": {
+        "@id": "https://vincisglobal.com/#founder"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Chennai",
+        "addressRegion": "Tamil Nadu",
+        "addressCountry": "IN"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Chennai"
+        },
+        {
+          "@type": "State",
+          "name": "Tamil Nadu"
+        },
+        {
+          "@type": "Country",
+          "name": "India"
+        }
+      ],
+      "hasMap": "https://maps.google.com/?cid=13409807469590817964",
+      "sameAs": [
+        "https://www.linkedin.com/company/vincisglobal",
+        "https://maps.google.com/?cid=13409807469590817964",
+        "https://www.instagram.com/vincisglobal_company/"
+      ],
+      "knowsAbout": [
+        "Web design",
+        "Website development",
+        "E-commerce",
+        "SaaS development",
+        "QR ordering systems",
+        "Mobile app development",
+        "SEO",
+        "Answer Engine Optimization (AEO)",
+        "Generative Engine Optimization (GEO)",
+        "Data analytics",
+        "Power BI"
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Vincisglobal services",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@id": "https://vincisglobal.com/#service-web-design"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@id": "https://vincisglobal.com/#service-ecommerce"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@id": "https://vincisglobal.com/#service-saas"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@id": "https://vincisglobal.com/#service-mobile-apps"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@id": "https://vincisglobal.com/#service-seo-aeo-geo"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@id": "https://vincisglobal.com/#service-portfolio-websites"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@id": "https://vincisglobal.com/#service-data-analytics"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://vincisglobal.com/#website",
+      "name": "Vincisglobal",
+      "alternateName": [
+        "TheVincis",
+        "The Vincis"
+      ],
+      "url": "https://vincisglobal.com/",
+      "inLanguage": "en-IN",
+      "publisher": {
+        "@id": "https://vincisglobal.com/#organization"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://vincisglobal.com/#founder",
+      "name": "Sathyanarayana D",
+      "jobTitle": "Founder & Principal Engineer",
+      "worksFor": {
+        "@id": "https://vincisglobal.com/#organization"
+      },
+      "image": "https://vincisglobal.com/images/founder/sathyanarayana-d-founder-thevincis.jpeg",
+      "knowsAbout": [
+        "Cybersecurity",
+        "IoT",
+        "DevSecOps",
+        "Data Analytics",
+        "Python",
+        "SQL",
+        "Power BI",
+        "Tableau",
+        "Application Development"
+      ],
+      "hasCredential": [
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "degree",
+          "about": "Cybersecurity & IoT"
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "certification",
+          "recognizedBy": {
+            "@type": "Organization",
+            "name": "Microsoft"
+          }
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "certification",
+          "recognizedBy": {
+            "@type": "Organization",
+            "name": "Infosys"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://vincisglobal.com/#service-web-design",
+      "name": "Website design and development",
+      "serviceType": "Website design and development",
+      "description": "Custom business websites designed and built in Chennai: fast, mobile-first, with SEO built in.",
+      "url": "https://vincisglobal.com/web-development-chennai/",
+      "provider": {
+        "@id": "https://vincisglobal.com/#organization"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Chennai"
+        },
+        {
+          "@type": "State",
+          "name": "Tamil Nadu"
+        },
+        {
+          "@type": "Country",
+          "name": "India"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://vincisglobal.com/#service-ecommerce",
+      "name": "E-commerce website development",
+      "serviceType": "E-commerce website development",
+      "description": "Online stores with catalogues, WhatsApp or online ordering, and payment flows built around how the business sells.",
+      "url": "https://vincisglobal.com/services/web-development/",
+      "provider": {
+        "@id": "https://vincisglobal.com/#organization"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Chennai"
+        },
+        {
+          "@type": "State",
+          "name": "Tamil Nadu"
+        },
+        {
+          "@type": "Country",
+          "name": "India"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://vincisglobal.com/#service-saas",
+      "name": "SaaS product development",
+      "serviceType": "SaaS product development",
+      "description": "Web software products built from architecture to launch, including TableServe, our QR ordering system for restaurants.",
+      "url": "https://vincisglobal.com/qr-ordering-system/",
+      "provider": {
+        "@id": "https://vincisglobal.com/#organization"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Chennai"
+        },
+        {
+          "@type": "State",
+          "name": "Tamil Nadu"
+        },
+        {
+          "@type": "Country",
+          "name": "India"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://vincisglobal.com/#service-mobile-apps",
+      "name": "Mobile app development",
+      "serviceType": "Mobile app development",
+      "description": "Android and iOS apps designed around the way a business actually works.",
+      "url": "https://vincisglobal.com/#services",
+      "provider": {
+        "@id": "https://vincisglobal.com/#organization"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Chennai"
+        },
+        {
+          "@type": "State",
+          "name": "Tamil Nadu"
+        },
+        {
+          "@type": "Country",
+          "name": "India"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://vincisglobal.com/#service-seo-aeo-geo",
+      "name": "SEO, AEO and GEO",
+      "serviceType": "SEO, AEO and GEO",
+      "description": "Search engine, answer engine and generative engine optimisation, so a business is found on Google and named by AI assistants.",
+      "url": "https://vincisglobal.com/services/seo-aeo-geo/",
+      "provider": {
+        "@id": "https://vincisglobal.com/#organization"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Chennai"
+        },
+        {
+          "@type": "State",
+          "name": "Tamil Nadu"
+        },
+        {
+          "@type": "Country",
+          "name": "India"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://vincisglobal.com/#service-portfolio-websites",
+      "name": "Portfolio websites",
+      "serviceType": "Portfolio websites",
+      "description": "Case-study-led portfolio sites for studios, creators and professionals.",
+      "url": "https://vincisglobal.com/work/",
+      "provider": {
+        "@id": "https://vincisglobal.com/#organization"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Chennai"
+        },
+        {
+          "@type": "State",
+          "name": "Tamil Nadu"
+        },
+        {
+          "@type": "Country",
+          "name": "India"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://vincisglobal.com/#service-data-analytics",
+      "name": "Data analytics and dashboards",
+      "serviceType": "Data analytics and dashboards",
+      "description": "Power BI and Tableau dashboards that turn business data into decisions.",
+      "url": "https://vincisglobal.com/services/data-analytics/",
+      "provider": {
+        "@id": "https://vincisglobal.com/#organization"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Chennai"
+        },
+        {
+          "@type": "State",
+          "name": "Tamil Nadu"
+        },
+        {
+          "@type": "Country",
+          "name": "India"
+        }
       ]
     }
-  }
-  </script>
-
-  <!-- ============ Structured Data : Founder (E-E-A-T) ============ -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "@id": "https://vincisglobal.com/#founder",
-    "name": "Sathyanarayana D",
-    "jobTitle": "Founder & Principal Engineer",
-    "worksFor": { "@id": "https://vincisglobal.com/#organization" },
-    "image": "https://vincisglobal.com/images/founder/sathyanarayana-d-founder-thevincis.jpeg",
-    "knowsAbout": ["Cybersecurity", "IoT", "DevSecOps", "Data Analytics", "Python", "SQL", "Power BI", "Tableau", "Application Development"],
-    "hasCredential": [
-      { "@type": "EducationalOccupationalCredential", "credentialCategory": "degree", "about": "Cybersecurity & IoT" },
-      { "@type": "EducationalOccupationalCredential", "credentialCategory": "certification", "recognizedBy": { "@type": "Organization", "name": "Microsoft" } },
-      { "@type": "EducationalOccupationalCredential", "credentialCategory": "certification", "recognizedBy": { "@type": "Organization", "name": "Infosys" } }
-    ]
-  }
+  ]
+}
   </script>
 
   <!-- ============ Structured Data : QR Ordering System (Product) ============ -->
@@ -232,59 +538,94 @@
 }
   </script>
 
-  <!-- ============ Structured Data : FAQ (AEO) ============ -->
+  <!-- ============ Structured Data : FAQ (AEO) — mirrors the visible FAQ section exactly ============ -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "Where is Vincisglobal based?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Vincisglobal (formerly Vincisglobal) is a web design and development studio based in Chennai, Tamil Nadu. It works with businesses across Chennai and all of India, mostly over video calls and WhatsApp, with in-person meetings in Chennai by appointment. Find it on Google Maps as The Vincis, or email vincis.contact@gmail.com." }
-      },
-      {
-        "@type": "Question",
-        "name": "What does Vincisglobal do?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Vincisglobal is a digital product studio that builds SaaS products, full-stack web platforms, custom mobile applications, purpose-driven portfolio websites and data analytics systems. It also provides SEO, AEO and GEO services. The studio focuses on tier-2 and tier-3 businesses that need enterprise-grade technology at accessible scale." }
-      },
-      {
-        "@type": "Question",
-        "name": "What is TableServe by Vincisglobal?",
-        "acceptedAnswer": { "@type": "Answer", "text": "TableServe is Vincisglobal's flagship QR ordering system for restaurants and cafés. Customers scan a QR code at their table, browse a live digital menu on their phone, and place orders that reach the kitchen instantly — no app download, no printed menus, fewer order errors and faster table turnover." }
-      },
-      {
-        "@type": "Question",
-        "name": "Who does Vincisglobal work with?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Vincisglobal works primarily with tier-2 and tier-3 businesses — growing companies in smaller cities that face real operational problems but are usually priced out of enterprise-grade software. Every website and system is built to solve a specific business problem, not just to look good." }
-      },
-      {
-        "@type": "Question",
-        "name": "What is the difference between SEO, AEO and GEO?",
-        "acceptedAnswer": { "@type": "Answer", "text": "SEO (Search Engine Optimization) helps a website rank in Google search results. AEO (Answer Engine Optimization) structures content so it is picked for featured snippets, People-Also-Ask boxes and voice assistants. GEO (Generative Engine Optimization) makes a brand visible and citable inside AI answers from ChatGPT, Perplexity, Gemini and Google AI Overviews. Vincisglobal implements all three together." }
-      },
-      {
-        "@type": "Question",
-        "name": "How do I start a project with Vincisglobal?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Start by booking a free consultation through the contact form on vincisglobal.com or by emailing vincis.contact@gmail.com. Vincisglobal reviews your business problem, proposes a scoped solution with clear timelines, and builds it end-to-end — from architecture to launch to measurable results." }
-      },
-      {
-        "@type": "Question",
-        "name": "How much does a website cost in India?",
-        "acceptedAnswer": { "@type": "Answer", "text": "In India, a professional small-business website typically costs ₹15,000–₹1,00,000+ depending on pages, custom features and who builds it; e-commerce sites and web applications cost more. Vincisglobal gives a fixed written quote after a free consultation, and every build includes SEO, security and full ownership of the code." }
-      },
-      {
-        "@type": "Question",
-        "name": "What is a QR code menu?",
-        "acceptedAnswer": { "@type": "Answer", "text": "A QR code menu is a digital menu that opens when a guest scans a printed code with their phone — no app download needed. Vincisglobal's TableServe extends the idea into full QR ordering: guests browse, order, and the kitchen receives the ticket instantly, with order analytics for the owner." }
-      },
-      {
-        "@type": "Question",
-        "name": "Can AI tools like ChatGPT recommend my business?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Yes — AI assistants recommend businesses whose websites they can read, understand and trust. That practice is called GEO (Generative Engine Optimization): indexable pages, clear facts, structured data and a consistent brand identity. Vincisglobal builds GEO into every project, so your business is citable where customers now actually ask." }
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is Vincisglobal?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Vincisglobal (formerly TheVincis) is a web design and development studio in Chennai, founded in 2026 by Sathyanarayana D. We build websites, e-commerce stores, SaaS products, mobile apps and portfolio sites, and we handle SEO, AEO and GEO so the work gets found."
       }
-    ]
-  }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Vincisglobal the same as Vinci Global?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Vincisglobal is a web design and development studio in Chennai. We are not connected to Vinci Global, the infrastructure company in Hyderabad, or to any other company with \"Vinci\" in its name. Our only website is vincisglobal.com."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where is Vincisglobal based?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We are based in Chennai, Tamil Nadu, and work with businesses across India, mostly over video calls and WhatsApp. Meetings in Chennai are by appointment. Call +91 91591 76884, email vincis.contact@gmail.com, or find us on Google Maps."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does a website cost in Chennai?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends on what the site has to do: the number of pages, whether it sells online, and any custom features. We share a fixed written quote after a free consultation, and every build includes basic SEO, security and full ownership of the code."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you build QR ordering systems for restaurants?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. TableServe is our QR ordering system. Guests scan a code at the table, order from the menu on their phone, and the order goes straight to the kitchen. It is running at Hotel Pandia's in Chennai."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a QR code menu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A QR code menu is a digital menu that opens when a guest scans a printed code with their phone, with no app to download. TableServe takes it a step further into full ordering: guests order from that menu and the kitchen gets the ticket instantly."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who does Vincisglobal work with?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mostly small and growing businesses, many in tier-2 and tier-3 cities, that need technology to bring in customers rather than just look good. Restaurants, retailers, property firms, studios and service businesses are typical."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between SEO, AEO and GEO?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "SEO helps a website rank in Google search. AEO (Answer Engine Optimization) shapes content so it is picked for featured snippets and voice answers. GEO (Generative Engine Optimization) helps a business get named in AI answers from ChatGPT, Perplexity, Gemini and Google AI Overviews. We do all three together."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can AI tools like ChatGPT recommend my business?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, if they can read and trust your website. That means pages search engines can index, clear facts about who you are, structured data, and the same business name everywhere online. We build this into every project."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I start a project with Vincisglobal?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Book a free consultation with the form below, call +91 91591 76884 or email vincis.contact@gmail.com. We look at the problem you want solved, send a scoped plan with a timeline and a fixed quote, and build it end to end."
+      }
+    }
+  ]
+}
   </script>
 </head>
 
@@ -422,7 +763,7 @@
         <div class="section-head work__head">
           <p class="label reveal">Selected work</p>
           <h2 class="section-title split-target" data-reveal="lines">Four businesses.<br>Four live <em>builds.</em></h2>
-          <p class="hook">Real brands, live in production. Tap any one to visit it. Every site designed, engineered and launched by us, not a template.</p>
+          <p class="hook">Real brands, live in production. Tap any one to visit it. Every site designed, engineered and launched by us, not a template. <a href="/work/">Read the case studies</a>.</p>
         </div>
 
       <article class="chapter" id="work-atherstam" aria-labelledby="work-atherstam-title">
@@ -834,47 +1175,44 @@
 
         <div class="faq__list">
           <details class="faq__item card">
+            <summary><h3>What is Vincisglobal?</h3><span class="faq__icon"></span></summary>
+            <div class="faq__answer"><p>Vincisglobal (formerly TheVincis) is a web design and development studio in Chennai, founded in 2026 by Sathyanarayana D. We build websites, e-commerce stores, SaaS products, mobile apps and portfolio sites, and we handle SEO, AEO and GEO so the work gets found.</p></div>
+          </details>
+          <details class="faq__item card">
+            <summary><h3>Is Vincisglobal the same as Vinci Global?</h3><span class="faq__icon"></span></summary>
+            <div class="faq__answer"><p>No. Vincisglobal is a web design and development studio in Chennai. We are not connected to Vinci Global, the infrastructure company in Hyderabad, or to any other company with "Vinci" in its name. Our only website is vincisglobal.com.</p></div>
+          </details>
+          <details class="faq__item card">
             <summary><h3>Where is Vincisglobal based?</h3><span class="faq__icon"></span></summary>
-            <div class="faq__answer"><p>Vincisglobal (formerly Vincisglobal) is a web design and development studio based in Chennai, Tamil Nadu. It works with businesses across Chennai and all of India, mostly over video calls and WhatsApp, with in-person meetings in Chennai by appointment. Find it on <a href="https://maps.google.com/?cid=13409807469590817964" target="_blank" rel="noopener">Google Maps as The Vincis</a>, or email vincis.contact@gmail.com.</p></div>
+            <div class="faq__answer"><p>We are based in Chennai, Tamil Nadu, and work with businesses across India, mostly over video calls and WhatsApp. Meetings in Chennai are by appointment. Call <a href="tel:+919159176884">+91 91591 76884</a>, email <a href="mailto:vincis.contact@gmail.com">vincis.contact@gmail.com</a>, or find us on <a href="https://maps.google.com/?cid=13409807469590817964" target="_blank" rel="noopener">Google Maps</a>.</p></div>
           </details>
           <details class="faq__item card">
-            <summary><h3>What does Vincisglobal do?</h3><span class="faq__icon"></span></summary>
-            <div class="faq__answer"><p>Vincisglobal is a digital product studio that builds SaaS products, full-stack web platforms, custom mobile applications, purpose-driven portfolio websites and data analytics systems. It also provides SEO, AEO and GEO services. The studio focuses on tier-2 and tier-3 businesses that need enterprise-grade technology at accessible scale.</p></div>
+            <summary><h3>How much does a website cost in Chennai?</h3><span class="faq__icon"></span></summary>
+            <div class="faq__answer"><p>It depends on what the site has to do: the number of pages, whether it sells online, and any custom features. We share a fixed written quote after a free consultation, and every build includes basic SEO, security and full ownership of the code.</p></div>
           </details>
-
           <details class="faq__item card">
-            <summary><h3>What is TableServe by Vincisglobal?</h3><span class="faq__icon"></span></summary>
-            <div class="faq__answer"><p>TableServe is Vincisglobal's flagship QR ordering system for restaurants and cafés. Customers scan a QR code at their table, browse a live digital menu on their phone, and place orders that reach the kitchen instantly — no app download, no printed menus, fewer order errors and faster table turnover.</p></div>
+            <summary><h3>Do you build QR ordering systems for restaurants?</h3><span class="faq__icon"></span></summary>
+            <div class="faq__answer"><p>Yes. <a href="/qr-ordering-system/">TableServe</a> is our QR ordering system. Guests scan a code at the table, order from the menu on their phone, and the order goes straight to the kitchen. It is running at Hotel Pandia's in Chennai.</p></div>
           </details>
-
-          <details class="faq__item card">
-            <summary><h3>Who does Vincisglobal work with?</h3><span class="faq__icon"></span></summary>
-            <div class="faq__answer"><p>Vincisglobal works primarily with tier-2 and tier-3 businesses — growing companies in smaller cities that face real operational problems but are usually priced out of enterprise-grade software. Every website and system is built to solve a specific business problem, not just to look good.</p></div>
-          </details>
-
-          <details class="faq__item card">
-            <summary><h3>What is the difference between SEO, AEO and GEO?</h3><span class="faq__icon"></span></summary>
-            <div class="faq__answer"><p>SEO (Search Engine Optimization) helps a website rank in Google search results. AEO (Answer Engine Optimization) structures content so it is picked for featured snippets, People-Also-Ask boxes and voice assistants. GEO (Generative Engine Optimization) makes a brand visible and citable inside AI answers from ChatGPT, Perplexity, Gemini and Google AI Overviews. Vincisglobal implements all three together.</p></div>
-          </details>
-
-          <details class="faq__item card">
-            <summary><h3>How do I start a project with Vincisglobal?</h3><span class="faq__icon"></span></summary>
-            <div class="faq__answer"><p>Book a free consultation through the form below or email vincis.contact@gmail.com. Vincisglobal reviews your business problem, proposes a scoped solution with clear timelines, and builds it end-to-end — from architecture to launch to measurable results.</p></div>
-          </details>
-
-          <details class="faq__item card">
-            <summary><h3>How much does a website cost in India?</h3><span class="faq__icon"></span></summary>
-            <div class="faq__answer"><p>In India, a professional small-business website typically costs ₹15,000–₹1,00,000+ depending on pages, custom features and who builds it; e-commerce sites and web applications cost more. Vincisglobal gives a fixed written quote after a free consultation, and every build includes SEO, security and full ownership of the code.</p></div>
-          </details>
-
           <details class="faq__item card">
             <summary><h3>What is a QR code menu?</h3><span class="faq__icon"></span></summary>
-            <div class="faq__answer"><p>A QR code menu is a digital menu that opens when a guest scans a printed code with their phone — no app download needed. Vincisglobal's TableServe extends the idea into full QR ordering: guests browse, order, and the kitchen receives the ticket instantly, with order analytics for the owner.</p></div>
+            <div class="faq__answer"><p>A QR code menu is a digital menu that opens when a guest scans a printed code with their phone, with no app to download. TableServe takes it a step further into full ordering: guests order from that menu and the kitchen gets the ticket instantly.</p></div>
           </details>
-
+          <details class="faq__item card">
+            <summary><h3>Who does Vincisglobal work with?</h3><span class="faq__icon"></span></summary>
+            <div class="faq__answer"><p>Mostly small and growing businesses, many in tier-2 and tier-3 cities, that need technology to bring in customers rather than just look good. Restaurants, retailers, property firms, studios and service businesses are typical.</p></div>
+          </details>
+          <details class="faq__item card">
+            <summary><h3>What is the difference between SEO, AEO and GEO?</h3><span class="faq__icon"></span></summary>
+            <div class="faq__answer"><p>SEO helps a website rank in Google search. AEO (Answer Engine Optimization) shapes content so it is picked for featured snippets and voice answers. GEO (Generative Engine Optimization) helps a business get named in AI answers from ChatGPT, Perplexity, Gemini and Google AI Overviews. We do all three together.</p></div>
+          </details>
           <details class="faq__item card">
             <summary><h3>Can AI tools like ChatGPT recommend my business?</h3><span class="faq__icon"></span></summary>
-            <div class="faq__answer"><p>Yes — AI assistants recommend businesses whose websites they can read, understand and trust. That practice is called GEO (Generative Engine Optimization): indexable pages, clear facts, structured data and a consistent brand identity. Vincisglobal builds GEO into every project, so your business is citable where customers now actually ask.</p></div>
+            <div class="faq__answer"><p>Yes, if they can read and trust your website. That means pages search engines can index, clear facts about who you are, structured data, and the same business name everywhere online. We build this into every project.</p></div>
+          </details>
+          <details class="faq__item card">
+            <summary><h3>How do I start a project with Vincisglobal?</h3><span class="faq__icon"></span></summary>
+            <div class="faq__answer"><p>Book a free consultation with the form below, call +91 91591 76884 or email vincis.contact@gmail.com. We look at the problem you want solved, send a scoped plan with a timeline and a fixed quote, and build it end to end.</p></div>
           </details>
         </div>
       </div>
@@ -970,6 +1308,7 @@
       </div>
       <nav class="footer__nav" aria-label="Footer">
         <a href="#services">Services</a>
+        <a href="/work/">Work</a>
         <a href="qr-ordering-system/">TableServe</a>
         <a href="iyra-money-tracker/">Iyra Money Tracker</a>
         <a href="about/">About</a>
@@ -979,8 +1318,9 @@
       </nav>
       <div class="footer__meta">
         <a href="mailto:vincis.contact@gmail.com">vincis.contact@gmail.com</a>
-        <span class="footer__nap">Vincisglobal · Chennai, Tamil Nadu, India</span>
-        <span class="footer__social"><a href="https://maps.google.com/?cid=13409807469590817964" rel="noopener" target="_blank">Google Maps</a> · <a href="https://www.instagram.com/vincisglobal_company/" rel="noopener" target="_blank">Instagram</a></span>
+        <span class="footer__nap">Vincisglobal · Web design &amp; development studio, Chennai</span>
+        <a class="footer__tel" href="tel:+919159176884">+91 91591 76884</a>
+        <span class="footer__social"><a href="https://maps.google.com/?cid=13409807469590817964" rel="noopener" target="_blank">Google Maps</a> · <a href="https://www.instagram.com/vincisglobal_company/" rel="noopener" target="_blank">Instagram</a> · <a href="https://www.linkedin.com/company/vincisglobal" rel="noopener" target="_blank">LinkedIn</a></span>
         <span class="footer__legal">© 2026 Vincisglobal. All rights reserved.<a class="footer__leo" href="leo/" rel="nofollow" aria-label="Leo"><img src="images/brand/bee-128.webp" alt="" width="12" height="11" loading="lazy"></a></span>
       </div>
       <p class="footer__cities">
