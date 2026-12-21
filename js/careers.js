@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TheVincis — Careers (/careers/)
+   Vincisglobal — Careers (/careers/)
    · role cards and ?role= preselect the track in the form;
    · a mobile apply bar shows once the hero is gone, hides at the form;
    · the Colony demo: one honest check-in with a honey burst;

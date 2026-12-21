@@ -165,7 +165,7 @@ async function showInvite(ctx, intern) {
   if (fail(error)) return;
   const first = intern.name.split(" ")[0];
   const link = `${location.origin}/colony/`;
-  const msg = `Hi ${first}, welcome to TheVincis internship (${TRACKS[intern.role]})!\n\nJoin The Colony, our intern portal, here: ${link}\n1. Tap "Join with invite"\n2. Use this email: ${intern.email}\n3. Choose a password\n4. Enter your invite code: ${code}\n\nThe code works once and expires in 14 days. See you inside!`;
+  const msg = `Hi ${first}, welcome to Vincisglobal internship (${TRACKS[intern.role]})!\n\nJoin The Colony, our intern portal, here: ${link}\n1. Tap "Join with invite"\n2. Use this email: ${intern.email}\n3. Choose a password\n4. Enter your invite code: ${code}\n\nThe code works once and expires in 14 days. See you inside!`;
   const dlg = modal({
     title: `Invite ${intern.name}`,
     submitLabel: "Done",

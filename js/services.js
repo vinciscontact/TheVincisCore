@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TheVincis — Services: the editorial list
+   Vincisglobal — Services: the editorial list
    Six numbered rows on the golden 61.8% side; the sticky 38.2% panel shows
    the live mock for whichever row is hovered or focused. Only the active mock
    animates, and only while the section is on screen. Phones skip the panel.

@@ -1,8 +1,8 @@
 /* ==========================================================================
-   TheVincis — the footer wordmark
-   A giant outlined "TheVincis" across the footer:
+   Vincisglobal — the footer wordmark
+   A giant outlined "Vincisglobal" across the footer:
    · a gold spotlight follows the pointer and reveals the real logo colours
-     ("The" in ink, "Vincis" in gold) on a second, masked layer;
+     ("Vincis" in ink, "global" in gold) on a second, masked layer;
    · letters near the pointer rise and stretch toward it on springs, so a
      sweep across the word rolls through it like a wave and settles back;
    · a click or tap sends a ripple out from that point;
@@ -17,7 +17,7 @@
   const root = document.querySelector("[data-wordmark]");
   if (!root) return;
 
-  const TEXT = "TheVincis";
+  const TEXT = "Vincisglobal";
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // two identical layers: an outlined base and a coloured, spotlight-masked top
@@ -27,7 +27,7 @@
     el.setAttribute("aria-hidden", "true");
     [...TEXT].forEach((ch, i) => {
       const s = document.createElement("span");
-      s.className = "wordmark__ch" + (i >= 3 ? " is-v" : "");
+      s.className = "wordmark__ch" + (i >= 6 ? " is-v" : "");
       s.textContent = ch;
       el.appendChild(s);
     });

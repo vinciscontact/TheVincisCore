@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TheVincis — Premium Minimalism
+   Vincisglobal — Premium Minimalism
    Design system: DESIGN.md · Vinci Gold · Playfair Display + Montserrat
    ========================================================================== */
 
@@ -1809,7 +1809,7 @@ h1, h2, h3 { text-wrap: balance; }
 .footer__cities a { color: var(--gold-deep); }
 .footer__cities a:hover { color: var(--gold); }
 
-/* ============ Footer wordmark : interactive "TheVincis" (js/footer-word.js) ============
+/* ============ Footer wordmark : interactive "Vincisglobal" (js/footer-word.js) ============
    Two stacked layers: an outlined base, and the real logo colours on top,
    visible only inside a soft spotlight that follows the pointer. */
 .wordmark {
@@ -3122,3 +3122,12 @@ h1, h2, h3 { text-wrap: balance; }
 .intern-band__tracks { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 21px; }
 .intern-band__tracks a { display: inline-block; padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(242, 183, 5, 0.3); font-size: 13px; font-weight: 600; color: var(--on-dark); transition: background 0.2s, border-color 0.2s; }
 .intern-band__tracks a:hover { background: rgba(242, 183, 5, 0.12); border-color: #f2b705; }
+
+/* TableServe: in-service proof (qr-ordering-system) */
+.proof { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+.proof__link { display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; font-weight: 700; color: var(--gold-deep); text-decoration: underline; text-underline-offset: 4px; }
+.proof__link .ico-arrow { width: 14px; height: 14px; }
+.proof__media { display: block; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--line); box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.25); }
+.proof__media img { display: block; width: 100%; height: auto; transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+.proof__media:hover img { transform: scale(1.02); }
+@media (max-width: 899px) { .proof { grid-template-columns: minmax(0, 1fr); } }

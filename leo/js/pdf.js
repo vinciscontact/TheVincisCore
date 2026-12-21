@@ -78,7 +78,7 @@ export function buildSheet(doc, settings) {
       <div class="sheet__brand">
         <img src="${BEE}" alt="" crossorigin="anonymous">
         <div>
-          <p class="sheet__word">The<em>Vincis</em></p>
+          <p class="sheet__word">Vincis<em>global</em></p>
           ${settings.tagline ? `<p class="sheet__tag">${esc(settings.tagline)}</p>` : ""}
         </div>
       </div>

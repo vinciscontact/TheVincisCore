@@ -1,5 +1,5 @@
 ---
-name: TheVincis Design System
+name: Vincisglobal Design System
 colors:
   surface: '#f9f9f9'
   surface-dim: '#dadada'

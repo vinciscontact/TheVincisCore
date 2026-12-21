@@ -1,5 +1,5 @@
 // The Hive — Leo's home. Every client is a family of hexagon cells around the
-// TheVincis queen cell; honey in a cell is money that has come in.
+// Vincisglobal queen cell; honey in a cell is money that has come in.
 //
 // Layout runs on axial hex coordinates (q, r). Cells are HTML buttons placed in
 // a preserve-3d stage, so the comb can tilt, cells can lift toward the viewer,
@@ -127,8 +127,8 @@ function cellHTML(c, i) {
   let cls = `cell cell--${c.type}`, tag = "", title = "", sub = "", label = "";
   switch (c.type) {
     case "queen":
-      title = "TheVincis"; tag = "Queen";
-      label = "TheVincis, the queen. Open the menu";
+      title = "Vincisglobal"; tag = "Queen";
+      label = "Vincisglobal, the queen. Open the menu";
       break;
     case "client":
       tag = "Family"; title = c.client.name;

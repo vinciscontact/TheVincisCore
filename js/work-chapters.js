@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TheVincis — Work chapters
+   Vincisglobal — Work chapters
    Each chapter's video is a link to the live site. Its silent preview loop
    loads and plays only while the chapter is on screen; reduced-motion and
    data-saver visitors keep the still poster.

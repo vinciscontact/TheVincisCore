@@ -385,7 +385,7 @@ export async function settings(el, _p, ctx) {
 
       <section class="card pad">
         <h2>GST</h2>
-        <p class="muted">Keep this off until TheVincis is GST-registered. Invoices work fine without it. Once registered, switch it on and add your GSTIN — new documents will then carry GST lines, SAC codes and the “Tax Invoice” title.</p>
+        <p class="muted">Keep this off until Vincisglobal is GST-registered. Invoices work fine without it. Once registered, switch it on and add your GSTIN — new documents will then carry GST lines, SAC codes and the “Tax Invoice” title.</p>
         <div class="grid">
           <label class="check field--full"><input type="checkbox" name="gst_enabled" ${s.gst_enabled ? "checked" : ""}> Charge GST on new documents</label>
           ${field("GSTIN", input("gstin", s.gstin, 'maxlength="15" style="text-transform:uppercase" placeholder="Add after registration"'))}

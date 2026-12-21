@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TheVincis — Collective duet machines
+   Vincisglobal — Collective duet machines
    Two allies, two working machines, one stroke language with the hero:
    · CreativzEdge — a two-jointed drafting arm draws a heart, forever.
    · Blackfyre    — a radar sweep circles a shield; controls light up

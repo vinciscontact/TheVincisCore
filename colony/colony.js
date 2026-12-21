@@ -1,4 +1,4 @@
-// The Colony — TheVincis intern portal.
+// The Colony — Vincisglobal intern portal.
 // Interns sign in with Supabase Auth, claim the invite code Leo gave them,
 // then see their tasks, submit work, check in daily and earn honey.
 // Every write goes through colony_* database functions; RLS lets an intern
@@ -102,7 +102,7 @@ function renderCard(inner, bind) {
   app.className = "auth";
   app.innerHTML = `
     <main class="auth__card">
-      <div class="auth__brand"><img src="${BEE}" alt="" width="64" height="59"><p>The Colony</p><small>TheVincis interns</small></div>
+      <div class="auth__brand"><img src="${BEE}" alt="" width="64" height="59"><p>The Colony</p><small>Vincisglobal interns</small></div>
       ${inner}
     </main>`;
   bind?.();
@@ -116,7 +116,7 @@ function renderWelcome(mode = "signin", message = "") {
       <button role="tab" class="seg__b${join ? " is-on" : ""}" data-m="join" aria-selected="${join}">Join with invite</button>
     </div>
     <form class="auth__form" id="auth" autocomplete="on" novalidate>
-      ${join ? `<p class="auth__hint">Use the email you applied with and the invite code TheVincis sent you.</p>` : ""}
+      ${join ? `<p class="auth__hint">Use the email you applied with and the invite code Vincisglobal sent you.</p>` : ""}
       <label class="field"><span>Email</span><input name="email" type="email" autocomplete="username" required></label>
       <label class="field"><span>${join ? "Choose a password" : "Password"}</span><input name="password" type="password" autocomplete="${join ? "new-password" : "current-password"}" ${join ? 'minlength="10"' : ""} required></label>
       ${join ? `<label class="field"><span>Invite code</span><input name="code" autocomplete="one-time-code" placeholder="COL-XXXX-XXXX-XXXX" required spellcheck="false" class="code"></label>` : ""}
@@ -176,7 +176,7 @@ function renderClaim(email, message = "") {
       <button class="btn btn--honey btn--block" type="submit">Join the Colony</button>
       <button class="btn btn--ghost btn--block" type="button" id="out">Use a different account</button>
     </form>
-    <p class="auth__foot">The code must be used with the same email you applied with. Codes expire after 14 days; ask TheVincis for a new one if needed.</p>`);
+    <p class="auth__foot">The code must be used with the same email you applied with. Codes expire after 14 days; ask Vincisglobal for a new one if needed.</p>`);
   $("#out").addEventListener("click", () => sb.auth.signOut());
   const f = $("#claim");
   f.code.focus();

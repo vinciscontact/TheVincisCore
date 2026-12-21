@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TheVincis — subpage motion (light)
+   Vincisglobal — subpage motion (light)
    Shared by product/service pages: smooth scroll, nav behavior, reveals.
    ========================================================================== */
 

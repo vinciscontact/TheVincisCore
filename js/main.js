@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TheVincis — Motion system
+   Vincisglobal — Motion system
    GSAP 3 + ScrollTrigger + SplitText + Lenis
    ========================================================================== */
 

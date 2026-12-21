@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TheVincis — Hero machine
+   Vincisglobal — Hero machine
    A da Vinci gear train in fine gold lines: three meshing gears and a
    crank-driven piston, turning slowly. "Not show-off websites — working
    systems." The hero visual is a system that works.

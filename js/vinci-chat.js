@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Vinci — TheVincis site concierge
+   Vinci — Vincisglobal site concierge
    Scripted brain + optional LLM fallback · contextual & warm psychology
    No dependencies — runs standalone alongside GSAP/Lenis.
    ========================================================================== */
@@ -75,7 +75,7 @@
     const l = state.lead;
     const who = l.name ? `I'm ${l.name}. ` : "";
     const what = l.interest ? `I'm interested in ${l.interest}. ` : "I'd like a free consultation. ";
-    return `Hi TheVincis! ${who}${what}(via BUJJI on your website)`;
+    return `Hi Vincisglobal! ${who}${what}(via BUJJI on your website)`;
   };
   const waLink = () => `https://wa.me/${CFG.waNumber}?text=${encodeURIComponent(waText())}`;
   const mailLink = () => {
@@ -280,7 +280,7 @@
     },
     meta: {
       say: [
-        "Me? TheVincis built me — scripted by hand, styled to the house design system, zero cookie-cutter widgets.",
+        "Me? Vincisglobal built me — scripted by hand, styled to the house design system, zero cookie-cutter widgets.",
         "I'm also a quiet demo: everything on this site is built this way. <i>Working systems, not showpieces.</i>",
         "Want one like me greeting your customers?",
       ],
@@ -368,16 +368,16 @@
       <button class="vinci__nudge-close" aria-label="Dismiss">×</button>
       <p></p>
     </div>
-    <button class="vinci__launcher" aria-label="Chat with BUJJI, the TheVincis concierge" aria-expanded="false">
+    <button class="vinci__launcher" aria-label="Chat with BUJJI, the Vincisglobal concierge" aria-expanded="false">
       <img class="vinci__face" src="/images/bujji-face.jpg" alt="" aria-hidden="true">
       <span class="vinci__badge" hidden>1</span>
     </button>
-    <section class="vinci__panel" role="dialog" aria-modal="false" aria-label="Vinci — TheVincis concierge" hidden>
+    <section class="vinci__panel" role="dialog" aria-modal="false" aria-label="Vinci — Vincisglobal concierge" hidden>
       <header class="vinci__head">
         <span class="vinci__avatar" aria-hidden="true"><img class="vinci__face" src="/images/bujji-face.jpg" alt=""></span>
         <div class="vinci__id">
           <strong>BUJJI</strong>
-          <span><i class="vinci__dot" aria-hidden="true"></i>TheVincis Concierge</span>
+          <span><i class="vinci__dot" aria-hidden="true"></i>Vincisglobal Concierge</span>
         </div>
         <button class="vinci__close" aria-label="Close chat">×</button>
       </header>
@@ -386,7 +386,7 @@
         <input type="text" name="q" placeholder="Type a message…" autocomplete="off" aria-label="Message BUJJI">
         <button type="submit" aria-label="Send">↑</button>
       </form>
-      <footer class="vinci__foot">Hand-built by TheVincis — <button type="button" class="vinci__foot-link">yes, we build these</button></footer>
+      <footer class="vinci__foot">Hand-built by Vincisglobal — <button type="button" class="vinci__foot-link">yes, we build these</button></footer>
     </section>`;
   document.body.appendChild(root);
 

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TheVincis — About page (dark cinematic)
+   Vincisglobal — About page (dark cinematic)
    · the opening statement rises in line by line;
    · the portrait unveils from the bottom, shown exactly as taken;
    · "What we believe" pins and plays its beliefs one at a time;

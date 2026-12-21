@@ -1,27 +1,27 @@
-# TheVincis
+# Vincisglobal
 
-> TheVincis (also written "The Vincis") is a Chennai-based digital product studio whose name means "winning the hearts of the citizens." It builds SaaS products, full-stack web platforms, custom mobile applications, purpose-driven portfolio websites and data analytics systems for tier-2 and tier-3 businesses, and provides SEO, AEO and GEO search-visibility services.
+> Vincisglobal (formerly Vincisglobal, also written "The Vincis") is a Chennai-based digital product studio whose name means "winning the hearts of the citizens." It builds SaaS products, full-stack web platforms, custom mobile applications, purpose-driven portfolio websites and data analytics systems for tier-2 and tier-3 businesses, and provides SEO, AEO and GEO search-visibility services.
 
 ## Selected work
 
-- [Atherstam Properties](https://atherstam.vercel.app/): real estate site for a Mylapore, Chennai property firm — villas, apartments and gated plots, an evening-to-night hero, drag-to-explore listings and a neighbourhood guide. Designed and built by TheVincis.
-- [Toss Sports](https://tossports.com/): e-commerce store for a Chennai workshop that hand-shapes tennis-ball cricket bats — "Find My Bat" quiz, WhatsApp ordering, a cricket game that unlocks discounts. Designed and built by TheVincis.
-- [Hotel Pandia's](https://pandias.vercel.app/): bilingual Tamil–English site for a North Madras biryani house with four kitchens across Chennai, with table QR ordering powered by TableServe. Designed and built by TheVincis.
-- [CreativzEdge](https://creativedge.vercel.app/): case-study-led studio site for the graphic design and branding studio with studios in Chennai and Mumbai. Designed and built by TheVincis.
-- [About TheVincis](https://vincisglobal.com/about/): the founder, what the studio believes, and how a project runs from first call to launch.
+- [Atherstam Properties](https://atherstam.vercel.app/): real estate site for a Mylapore, Chennai property firm — villas, apartments and gated plots, an evening-to-night hero, drag-to-explore listings and a neighbourhood guide. Designed and built by Vincisglobal.
+- [Toss Sports](https://tossports.com/): e-commerce store for a Chennai workshop that hand-shapes tennis-ball cricket bats — "Find My Bat" quiz, WhatsApp ordering, a cricket game that unlocks discounts. Designed and built by Vincisglobal.
+- [Hotel Pandia's](https://pandias.vercel.app/): bilingual Tamil–English site for a North Madras biryani house with four kitchens across Chennai, with table QR ordering powered by TableServe. Designed and built by Vincisglobal.
+- [CreativzEdge](https://creativedge.vercel.app/): case-study-led studio site for the graphic design and branding studio with studios in Chennai and Mumbai. Designed and built by Vincisglobal.
+- [About Vincisglobal](https://vincisglobal.com/about/): the founder, what the studio believes, and how a project runs from first call to launch.
 - [Careers: remote internships](https://vincisglobal.com/careers/): unpaid, remote internships of 1 to 3 months for students and freshers in data science, data analytics, sales and marketing, SEO and web development, with a certificate on completion.
 
 ## Core pages
 
-- [TableServe — QR Ordering System](https://vincisglobal.com/qr-ordering-system/): full product page for TableServe, TheVincis's QR ordering system and the ordering/menu layer of restaurant management — QR code menus, table-side ordering, instant kitchen tickets, order analytics. Works alongside existing restaurant billing and POS software rather than replacing it.
+- [TableServe — QR Ordering System](https://vincisglobal.com/qr-ordering-system/): full product page for TableServe, Vincisglobal's QR ordering system and the ordering/menu layer of restaurant management — QR code menus, table-side ordering, instant kitchen tickets, order analytics. Works alongside existing restaurant billing and POS software rather than replacing it.
 - [Iyra Money Tracker](https://vincisglobal.com/iyra-money-tracker/): daily expense manager and household budget app (Android, launching soon on Google Play) that logs UPI transactions automatically from payment notifications — budgets, savings rate, cashflow trends and a shared household view. Works with any UPI app (Google Pay, PhonePe, Paytm); never asks for bank credentials.
 - [Web Development](https://vincisglobal.com/services/web-development/): websites and full-stack platforms for small businesses — what a business website needs, website-vs-platform comparison, process, FAQ.
 - [Data Analytics](https://vincisglobal.com/services/data-analytics/): Power BI and Tableau dashboards for small businesses — what a dashboard answers, Excel-vs-dashboard comparison, process, FAQ.
-- [SEO · AEO · GEO](https://vincisglobal.com/services/seo-aeo-geo/): TheVincis as an engineering-led SEO company in India — definitions of SEO, AEO and GEO, why businesses need all three, typical Indian pricing (₹10,000–₹50,000/month), the monthly service cycle, honest timelines, FAQ.
+- [SEO · AEO · GEO](https://vincisglobal.com/services/seo-aeo-geo/): Vincisglobal as an engineering-led SEO company in India — definitions of SEO, AEO and GEO, why businesses need all three, typical Indian pricing (₹10,000–₹50,000/month), the monthly service cycle, honest timelines, FAQ.
 
 ## Service areas (web development)
 
-TheVincis is based in Chennai, Tamil Nadu, and serves businesses across India, mostly remotely, with in-person meetings in Chennai by appointment. Dedicated pages: [Chennai](https://vincisglobal.com/web-development-chennai/), [Bangalore](https://vincisglobal.com/web-development-bangalore/), [Coimbatore](https://vincisglobal.com/web-development-coimbatore/), [Madurai](https://vincisglobal.com/web-development-madurai/), [Mumbai](https://vincisglobal.com/web-development-mumbai/), [Pune](https://vincisglobal.com/web-development-pune/). Typical small-business website cost in India: ₹15,000–₹1,00,000+ depending on scope; fixed written quote after a free consultation; clients own domain, code and content completely.
+Vincisglobal is based in Chennai, Tamil Nadu, and serves businesses across India, mostly remotely, with in-person meetings in Chennai by appointment. Dedicated pages: [Chennai](https://vincisglobal.com/web-development-chennai/), [Bangalore](https://vincisglobal.com/web-development-bangalore/), [Coimbatore](https://vincisglobal.com/web-development-coimbatore/), [Madurai](https://vincisglobal.com/web-development-madurai/), [Mumbai](https://vincisglobal.com/web-development-mumbai/), [Pune](https://vincisglobal.com/web-development-pune/). Typical small-business website cost in India: ₹15,000–₹1,00,000+ depending on scope; fixed written quote after a free consultation; clients own domain, code and content completely.
 
 ## Services
 
@@ -34,8 +34,8 @@ TheVincis is based in Chennai, Tamil Nadu, and serves businesses across India, m
 
 ## The Vincis Collective (allied studios)
 
-- CreativzEdge: a graphic design & branding studio allied with TheVincis, with studios in Chennai and Mumbai and 15+ years of design expertise. Two pillars: Design Studio (logo & identity, packaging, social creatives, print & ads, menus, stationery) and Digital Growth (SEO, GEO, AEO, social media). Clients include Padma Shri percussionist Drums Sivamani, Dhara Logistics, SIGAI, DHARANI Cosmetic & Diabetic Centre, 359 Event Planners and Triya Construction.
-- Blackfyre (https://blackfyre.tech): an open-source (Apache-2.0) multi-cloud compliance and security platform allied with TheVincis. Scans AWS, Azure and GCP against 678 controls across 9 frameworks (including SOC 2 Type II, HIPAA, ISO/IEC 42001, NIST SP 800-53 Rev 5) using 55 automated auditors, with AI-assisted gap analysis, MITRE ATT&CK mapping and a tamper-evident evidence vault (SHA-256, S3 Object Lock WORM, AES-256-GCM). Read-only cloud access only; free to self-host via Docker Compose.
+- CreativzEdge: a graphic design & branding studio allied with Vincisglobal, with studios in Chennai and Mumbai and 15+ years of design expertise. Two pillars: Design Studio (logo & identity, packaging, social creatives, print & ads, menus, stationery) and Digital Growth (SEO, GEO, AEO, social media). Clients include Padma Shri percussionist Drums Sivamani, Dhara Logistics, SIGAI, DHARANI Cosmetic & Diabetic Centre, 359 Event Planners and Triya Construction.
+- Blackfyre (https://blackfyre.tech): an open-source (Apache-2.0) multi-cloud compliance and security platform allied with Vincisglobal. Scans AWS, Azure and GCP against 678 controls across 9 frameworks (including SOC 2 Type II, HIPAA, ISO/IEC 42001, NIST SP 800-53 Rev 5) using 55 automated auditors, with AI-assisted gap analysis, MITRE ATT&CK mapping and a tamper-evident evidence vault (SHA-256, S3 Object Lock WORM, AES-256-GCM). Read-only cloud access only; free to self-host via Docker Compose.
 
 ## Founder
 
@@ -46,6 +46,6 @@ Sathyanarayana D — Founder & Principal Engineer. Cybersecurity & IoT graduate 
 - Website: https://vincisglobal.com/
 - Email: vincis.contact@gmail.com
 - Location: Chennai, Tamil Nadu, India
-- Google Maps / Business Profile: https://maps.google.com/?cid=13409807469590817964 (listed as "The Vincis", website designer)
+- Google Maps / Business Profile: https://maps.google.com/?cid=13409807469590817964 (listed as "Vincisglobal", website designer)
 - Instagram: https://www.instagram.com/vincisglobal_company/
 - Free consultation available; typical reply within one working day.

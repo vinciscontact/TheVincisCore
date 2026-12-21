@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TheVincis — Hero helix
+   Vincisglobal — Hero helix
    The source film is served as a still sequence and scrubbed by scroll, so the
    helix turns exactly as fast as the visitor moves. Two sets are shipped: a
    1600px sequence for desktop, a 750px one for phones — the phone never pays
