@@ -58,4 +58,6 @@ Based in Chennai; serves all of India. Pages: [Chennai](https://vincisglobal.com
 
 - [About Vincisglobal](https://vincisglobal.com/about/): the founder, what the studio believes, and how a project runs.
 - [Careers](https://vincisglobal.com/careers/): unpaid remote internships of 1 to 3 months in data science, data analytics, sales and marketing, SEO and web development.
+- [Privacy Policy](https://vincisglobal.com/privacy/)
+- [Terms of Use](https://vincisglobal.com/terms/)
 - [Sitemap](https://vincisglobal.com/sitemap.xml)
