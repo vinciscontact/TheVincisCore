@@ -33,7 +33,7 @@ export async function interns(el, params, ctx) {
   const { sb } = ctx;
   const tab = TABS.some(([k]) => k === params.tab) ? params.tab : "review";
 
-  const [apps, people, tasks, work, [certs, certSettings]] = await Promise.all([
+  const [apps, people, tasks, work, [certs, certSettings, certFiles]] = await Promise.all([
     sb.from("applications").select("*").order("created_at", { ascending: false }),
     sb.from("interns").select("*").order("created_at", { ascending: false }),
     sb.from("tasks").select("*").order("created_at", { ascending: false }),
@@ -45,7 +45,8 @@ export async function interns(el, params, ctx) {
     return;
   }
   const data = { apps: apps.data, people: people.data, tasks: tasks.data, work: work.data,
-    certs: certs.data, certSettings: certSettings.data };   // certs is null until its migration has run
+    certs: certs.data, certSettings: certSettings.data,
+    certSigned: (certFiles.data || []).some((f) => f.name === "signature.png") };   // certs is null until its migration has run
   const reviewCount = data.work.filter((w) => w.status === "submitted").length;
   const newCount = data.apps.filter((a) => a.status === "new").length;
   const reload = () => interns(el, { tab: currentTab }, ctx);

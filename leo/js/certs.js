@@ -4,7 +4,7 @@ import { $, $$, esc, fmtDate, todayISO, toast, modal, confirmDialog, field, inpu
 import { hexatar } from "./views.js";
 import { buildCertificate, pdfName, printable, VERIFY_BASE } from "./cert-pdf.js";
 
-const BUCKET = "certificates";
+const BUCKET = "certificates", SIGNATURE = "signature.png";
 const UDYAM = /^UDYAM-[A-Z]{2}-\d{2}-\d{7}$/;
 const STATUS = { valid: ["accepted", "Valid"], revoked: ["rejected", "Revoked"] };
 const statusTag = (s) => `<span class="pill pill--i-${STATUS[s][0]}">${STATUS[s][1]}</span>`;
@@ -15,10 +15,11 @@ function fail(error) {
   return true;
 }
 
-// Both resolve to { data, error }; Interns loads them with everything else.
+// Each resolves to { data, error }; Interns loads them with everything else.
 export const loadCerts = (sb) => Promise.all([
   sb.from("certificates").select("*").order("created_at", { ascending: false }),
   sb.from("certificate_settings").select("*").eq("id", 1).maybeSingle(),
+  sb.storage.from(BUCKET).list("", { search: SIGNATURE }),
 ]);
 
 export function drawCerts(pane, data, q, ctx, reload) {
@@ -27,7 +28,7 @@ export function drawCerts(pane, data, q, ctx, reload) {
     return;
   }
   const set = data.certSettings || {};
-  const missing = [!set.background_path && "your blank certificate", !set.udyam_no && "your Udyam number"].filter(Boolean);
+  const missing = [!data.certSigned && "your signature", !set.udyam_no && "your Udyam number"].filter(Boolean);
   const rows = data.certs.filter((c) => !q || [c.full_name, c.code, c.register_no, c.college, c.role, c.project].join(" ").toLowerCase().includes(q));
   pane.innerHTML = `
     <div class="cert-bar">
@@ -47,15 +48,14 @@ export function drawCerts(pane, data, q, ctx, reload) {
           <td>${statusTag(c.status)}</td>
         </tr>`).join("")}</tbody>
     </table></div>` : `<div class="empty"><p class="muted">${q ? "No certificate matches that." : "No certificates yet."}</p></div>`}`;
-  $("[data-setup]", pane).addEventListener("click", () => openSetup(ctx, set, reload));
+  $("[data-setup]", pane).addEventListener("click", () => openSetup(ctx, set, data.certSigned, reload));
   $("[data-new]", pane).addEventListener("click", () => openCert(ctx, null, data, reload));
   $$("tr[data-id]", pane).forEach((tr) => tr.addEventListener("click", () => openCert(ctx, data.certs.find((c) => c.id === tr.dataset.id), data, reload)));
 }
 
-async function getBackground(sb, set) {
-  if (!set.background_path) throw new Error("Add your blank certificate in Certificate setup first.");
-  const { data, error } = await sb.storage.from(BUCKET).download(set.background_path);
-  if (error) throw new Error("Couldn't open the blank certificate. Upload it again in Certificate setup.");
+async function getSignature(sb) {
+  const { data, error } = await sb.storage.from(BUCKET).download(SIGNATURE);
+  if (error) throw new Error("Couldn't open your signature. Add it in Certificate setup, then try again.");
   return data;
 }
 
@@ -64,7 +64,7 @@ async function download(btn, ctx, cert, set) {
   btn.disabled = true; btn.textContent = "Preparing…";
   try {
     if (!set.udyam_no) throw new Error("Add your Udyam number in Certificate setup first.");
-    const pdf = await buildCertificate(cert, { background: await getBackground(ctx.sb, set), udyam: set.udyam_no, logo: set.show_logo !== false });
+    const pdf = await buildCertificate(cert, { signature: await getSignature(ctx.sb), udyam: set.udyam_no });
     pdf.save(pdfName(cert));
   } catch (e) {
     fail(e);
@@ -150,32 +150,28 @@ function openCert(ctx, c, data, reload) {
 }
 
 // ---------------------------------------------------------------- Setup
-function openSetup(ctx, set, reload) {
+function openSetup(ctx, set, signed, reload) {
   const { sb } = ctx;
   const dlg = modal({
     title: "Certificate setup",
     body: `
       <div class="grid">
         ${field("Udyam registration number", input("udyam_no", set.udyam_no, 'placeholder="UDYAM-TN-00-0000000" maxlength="19" autocomplete="off" style="text-transform:uppercase"'), { full: true })}
-        ${field("Blank certificate (PNG or JPG)", `<input type="file" name="file" accept="image/png,image/jpeg">`, { full: true, hint: set.background_path ? "Already added. Choose a file only to replace it." : "A4 landscape, ideally 3508 × 2480 px. It stays private." })}
-        ${field("Vincisglobal logo", select("show_logo", [["yes", "Add it at the top centre"], ["no", "Leave it out"]], set.show_logo === false ? "no" : "yes"), { full: true, hint: "Leave it out if your blank certificate already has the logo." })}
+        ${field("Your signature (PNG, clear background)", `<input type="file" name="file" accept="image/png">`, { full: true, hint: signed ? "Already added. Choose a file only to replace it." : "Kept in private storage. It's printed above your name on every certificate." })}
       </div>
-      ${set.background_path ? `<div class="intern-actions"><button type="button" class="btn btn--ghost" data-sample>Download a sample</button></div>` : ""}`,
+      ${signed ? `<div class="intern-actions"><button type="button" class="btn btn--ghost" data-sample>Download a sample</button></div>` : ""}`,
     onSubmit: async (f) => {
-      const row = { udyam_no: f.udyam_no.toUpperCase(), show_logo: f.show_logo === "yes" };
+      const row = { udyam_no: f.udyam_no.toUpperCase() };
       if (row.udyam_no && !UDYAM.test(row.udyam_no)) { toast("A Udyam number looks like UDYAM-TN-00-0000000.", "err"); return true; }
       const file = $("input[type=file]", dlg).files[0];
       if (file) {
-        const problem = await checkImage(file);
+        const problem = await checkSignature(file);
         if (problem) { toast(problem, "err"); return true; }
-        const path = `blank-${crypto.randomUUID()}.${file.type === "image/png" ? "png" : "jpg"}`;
-        const up = await sb.storage.from(BUCKET).upload(path, file, { contentType: file.type });
+        const up = await sb.storage.from(BUCKET).upload(SIGNATURE, file, { contentType: file.type, upsert: true, cacheControl: "0" });
         if (fail(up.error)) return true;
-        row.background_path = path;
       }
       const { error } = await sb.from("certificate_settings").update(row).eq("id", 1).select().single();
       if (fail(error)) return true;
-      if (file && set.background_path) await sb.storage.from(BUCKET).remove([set.background_path]);
       toast("Saved"); reload();
     },
   });
@@ -186,14 +182,17 @@ function openSetup(ctx, set, reload) {
   }, { ...set, udyam_no: set.udyam_no || "UDYAM-XX-00-0000000" }));
 }
 
-async function checkImage(file) {
-  if (!["image/png", "image/jpeg"].includes(file.type)) return "The blank certificate needs to be a PNG or JPG.";
-  if (file.size > 15 * 1048576) return "That image is over 15 MB. Please export a smaller one.";
+async function checkSignature(file) {
+  if (file.type !== "image/png") return "The signature needs to be a PNG with a clear background.";
+  if (file.size > 5 * 1048576) return "That image is over 5 MB. Please use a smaller one.";
   let bmp;
   try { bmp = await createImageBitmap(file); } catch { return "That image couldn't be opened."; }
-  const { width: w, height: h } = bmp;
+  const c = document.createElement("canvas");
+  c.width = bmp.width; c.height = bmp.height;
+  const g = c.getContext("2d");
+  g.drawImage(bmp, 0, 0);
   bmp.close();
-  if (Math.abs(w / h - 297 / 210) > 0.03) return `That image is ${w} × ${h}. It needs to be A4 landscape, such as 3508 × 2480.`;
-  if (w < 1754) return `That image is ${w} px wide, too small to print sharply. Use at least 1754 px, ideally 3508.`;
-  return "";
+  if (c.width < 500) return `That image is ${c.width} px wide, too small to print sharply. Use at least 500 px.`;
+  const clear = [[0, 0], [c.width - 1, 0], [0, c.height - 1], [c.width - 1, c.height - 1]].every(([x, y]) => g.getImageData(x, y, 1, 1).data[3] < 20);
+  return clear ? "" : "That image still has its paper background. Use the version with a clear background.";
 }

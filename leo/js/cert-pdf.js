@@ -1,5 +1,6 @@
 // Internship certificate → A4 landscape PDF with real (selectable) text and a
-// vector QR code, drawn over the blank certificate uploaded in Leo.
+// vector QR code. The design is drawn here; the founder's signature is not in
+// this public file: it comes from private storage (Leo → Certificate setup).
 // The PDF engine and fonts load only when a certificate is first downloaded.
 
 const fmtDate = (iso) => new Date(iso + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
@@ -8,14 +9,15 @@ const fmtDate = (iso) => new Date(iso + "T00:00:00").toLocaleDateString("en-IN",
 export const VERIFY_BASE = "https://vincisglobal.com/verify/";
 
 // Where things go on the page, in millimetres (A4 landscape is 297 × 210).
-// These are the only numbers to change if the blank certificate changes.
 export const LAYOUT = {
-  logo: { x: 148.5, y: 13, width: 20 },                   // centred on x, top edge at y
-  body: { x: 148.5, width: 205, top: 70, bottom: 154 },   // the centred text block
+  logo: { x: 148.5, y: 18, width: 21 },                   // centred on x, top edge at y
+  brand: 43.5, title: 60.5,                                  // baselines of the heading lines
+  body: { x: 148.5, width: 205, top: 69, bottom: 149 },   // the centred text block
+  sign: { x: 148.5, line: 178, width: 46, height: 23 },   // signature sits on the line
   qr: { x: 243, y: 161, size: 26 },                       // top-left corner and size
   meta: { x: 28, y: 168, width: 92 },                     // issue date, ID, Udyam number
 };
-const INK = [26, 26, 26], SOFT = [77, 70, 53], GOLD = [116, 91, 0];
+const INK = [26, 26, 26], SOFT = [77, 70, 53], GOLD = [116, 91, 0], FOIL = [197, 160, 40], PAPER = [255, 253, 247];
 const MM = 25.4 / 72;   // one point in millimetres
 
 // The embedded fonts cover English and other Latin letters only.
@@ -48,28 +50,44 @@ const base64 = (blob) => new Promise((ok, no) => {
   r.readAsDataURL(blob);
 });
 
-// Any PNG or JPG → JPEG on white, at its own resolution.
-async function toJpeg(blob) {
+// PNG data with its transparency kept, so it sits cleanly on the paper colour.
+async function toPng(blob) {
   const bmp = await createImageBitmap(blob);
-  const c = document.createElement("canvas");
-  c.width = bmp.width; c.height = bmp.height;
-  const g = c.getContext("2d");
-  g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height);
-  g.drawImage(bmp, 0, 0);
-  bmp.close();
-  return c.toDataURL("image/jpeg", 0.95);
-}
-
-// The bee, with its transparency kept so it sits cleanly on any paper colour.
-async function loadLogo() {
-  const r = await fetch(new URL("../../images/brand/bee-400.webp", import.meta.url));
-  if (!r.ok) throw new Error("The logo didn't load. Try again.");
-  const bmp = await createImageBitmap(await r.blob());
   const c = document.createElement("canvas");
   c.width = bmp.width; c.height = bmp.height;
   c.getContext("2d").drawImage(bmp, 0, 0);
   bmp.close();
   return { data: c.toDataURL("image/png"), ratio: c.height / c.width };
+}
+async function loadLogo() {
+  const r = await fetch(new URL("../../images/brand/bee-400.webp", import.meta.url));
+  if (!r.ok) throw new Error("The logo didn't load. Try again.");
+  return toPng(await r.blob());
+}
+
+// Paper, frame, heading and signature: everything that is the same each time.
+function drawDesign(pdf, bee, sig) {
+  pdf.setFillColor(...PAPER); pdf.rect(0, 0, 297, 210, "F");
+  pdf.setDrawColor(...FOIL);
+  pdf.setLineWidth(1.1); pdf.rect(9, 9, 279, 192);
+  pdf.setLineWidth(0.25); pdf.rect(11.5, 11.5, 274, 187);
+
+  const { logo, sign } = LAYOUT;
+  pdf.addImage(bee.data, "PNG", logo.x - logo.width / 2, logo.y, logo.width, logo.width * bee.ratio);
+  pdf.setFont("Display", "normal"); pdf.setFontSize(15);
+  const w1 = pdf.getTextWidth("Vincis"), left = logo.x - (w1 + pdf.getTextWidth("global")) / 2;
+  pdf.setTextColor(...INK); pdf.text("Vincis", left, LAYOUT.brand);
+  pdf.setTextColor(...FOIL); pdf.text("global", left + w1, LAYOUT.brand);
+  pdf.setFontSize(34); pdf.setTextColor(...INK);
+  pdf.text("Certificate of Internship", logo.x, LAYOUT.title, { align: "center" });
+
+  const w = Math.min(sign.width, sign.height / sig.ratio), h = w * sig.ratio;
+  pdf.addImage(sig.data, "PNG", sign.x - w / 2, sign.line - h - 0.5, w, h);
+  pdf.setDrawColor(...INK); pdf.setLineWidth(0.25); pdf.line(sign.x - 32, sign.line, sign.x + 32, sign.line);
+  pdf.setFont("Strong", "normal"); pdf.setFontSize(10.5);
+  pdf.text("Sathyanarayana D", sign.x, sign.line + 5.2, { align: "center" });
+  pdf.setFont("Body", "normal"); pdf.setFontSize(9); pdf.setTextColor(...SOFT);
+  pdf.text("Founder, Vincisglobal", sign.x, sign.line + 9.8, { align: "center" });
 }
 
 // Shrinks a line from `max` to `min` points to fit; below that it wraps.
@@ -101,18 +119,14 @@ function bodyBlocks(pdf, c, k) {
 }
 const heightOf = (blocks) => blocks.reduce((h, b, i) => h + b.lines.length * b.size * MM * b.lead + (i < blocks.length - 1 ? b.after : 0), 0);
 
-export async function buildCertificate(c, { background, udyam, logo = true }) {
+export async function buildCertificate(c, { signature, udyam }) {
   const text = [c.full_name, c.register_no, c.college, c.role, c.project, c.work_done].join(" ");
   if (!printable(text)) throw new Error("Certificates print in English letters only. Please retype the details that use another script.");
-  const [fonts, bg, bee] = await Promise.all([loadEngine(), toJpeg(background), logo ? loadLogo() : null]);
+  const [fonts, bee, sig] = await Promise.all([loadEngine(), loadLogo(), toPng(signature)]);
   const pdf = new window.jspdf.jsPDF({ orientation: "landscape", unit: "mm", format: "a4", compress: true });
   for (const f of fonts) { pdf.addFileToVFS(f.file, f.data); pdf.addFont(f.file, f.name, "normal"); }
   pdf.setProperties({ title: `Internship certificate ${c.code}`, author: "Vincisglobal", subject: c.full_name });
-  pdf.addImage(bg, "JPEG", 0, 0, 297, 210);
-  if (bee) {
-    const { x, y, width } = LAYOUT.logo;
-    pdf.addImage(bee.data, "PNG", x - width / 2, y, width, width * bee.ratio);
-  }
+  drawDesign(pdf, bee, sig);
 
   // Main text: scaled down together until everything fits its zone.
   const zone = LAYOUT.body, room = zone.bottom - zone.top;
