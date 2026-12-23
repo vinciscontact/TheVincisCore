@@ -3,6 +3,7 @@
 // one-time invite code; they claim it in The Colony (/colony/).
 import { $, $$, esc, fmtDate, todayISO, addDays, toast, modal, confirmDialog, field, input, textarea, select } from "./ui.js";
 import { hexatar } from "./views.js";
+import { loadCerts, drawCerts } from "./certs.js";
 
 export const TRACKS = {
   "data-science": "Data Science",
@@ -14,7 +15,7 @@ export const TRACKS = {
 const TRACK_OPTS = Object.entries(TRACKS);
 const APP_STATUS = { new: "New", shortlisted: "Shortlisted", accepted: "Accepted", rejected: "Rejected" };
 const INTERN_STATUS = { invited: "Invited", active: "Active", completed: "Completed", dropped: "Dropped" };
-const TABS = [["review", "Review"], ["applications", "Applications"], ["colony", "Colony"], ["tasks", "Tasks"]];
+const TABS = [["review", "Review"], ["applications", "Applications"], ["colony", "Colony"], ["tasks", "Tasks"], ["certificates", "Certificates"]];
 
 const tag = (status, label) => `<span class="pill pill--i-${status}">${esc(label)}</span>`;
 function fail(error) {
@@ -32,17 +33,19 @@ export async function interns(el, params, ctx) {
   const { sb } = ctx;
   const tab = TABS.some(([k]) => k === params.tab) ? params.tab : "review";
 
-  const [apps, people, tasks, work] = await Promise.all([
+  const [apps, people, tasks, work, [certs, certSettings]] = await Promise.all([
     sb.from("applications").select("*").order("created_at", { ascending: false }),
     sb.from("interns").select("*").order("created_at", { ascending: false }),
     sb.from("tasks").select("*").order("created_at", { ascending: false }),
     sb.from("assignments").select("*").order("updated_at", { ascending: false }),
+    loadCerts(sb),
   ]);
   for (const r of [apps, people, tasks, work]) if (fail(r.error)) {
     el.innerHTML = `<div class="empty"><h2>Interns aren't set up yet</h2><p class="muted">Run <code>supabase/migrations/20261204000000_internships.sql</code> in the Supabase SQL editor, then reload.</p></div>`;
     return;
   }
-  const data = { apps: apps.data, people: people.data, tasks: tasks.data, work: work.data };
+  const data = { apps: apps.data, people: people.data, tasks: tasks.data, work: work.data,
+    certs: certs.data, certSettings: certSettings.data };   // certs is null until its migration has run
   const reviewCount = data.work.filter((w) => w.status === "submitted").length;
   const newCount = data.apps.filter((a) => a.status === "new").length;
   const reload = () => interns(el, { tab: currentTab }, ctx);
@@ -72,6 +75,7 @@ export async function interns(el, params, ctx) {
     if (currentTab === "applications") drawApps(pane, data, q, ctx, reload);
     else if (currentTab === "colony") drawColony(pane, data, q, ctx, reload);
     else if (currentTab === "tasks") drawTasks(pane, data, q, ctx, reload);
+    else if (currentTab === "certificates") drawCerts(pane, data, q, { ...ctx, tracks: TRACKS }, reload);
     else drawReview(pane, data, q, ctx, reload);
   };
   $$(".chip", el).forEach((c) => c.addEventListener("click", () => {

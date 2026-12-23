@@ -902,3 +902,10 @@ body.hive-full { overflow: hidden; }
   border-top: 2px solid var(--gold);
 }
 .sheet__foot span:first-child { color: var(--gold-fine); font-weight: 700; }
+
+/* ---------- Interns → Certificates ---------- */
+.cert-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 16px; }
+.cert-bar p { flex: 1 1 200px; font-size: 14px; }
+.cert-code { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.table--certs td { overflow-wrap: anywhere; }
+.table--certs td.cert-code { overflow-wrap: normal; }

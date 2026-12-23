@@ -18,6 +18,9 @@
   RewriteRule ^tableserve/?$ /qr-ordering-system/ [R=301,L]
   RewriteRule ^web-design-chennai/?$ /web-development-chennai/ [R=301,L]
 
+  # Certificate links (/verify/VG-INT-2026-XXXXXX) are all answered by one page
+  RewriteRule ^verify/[A-Za-z0-9-]+/?$ /verify/index.html [L]
+
   # Never serve dot-folders/files (.git, .claude, .gitignore…) except .well-known
   RewriteRule (^|/)\.(?!well-known(/|$)) - [F,L]
 </IfModule>
